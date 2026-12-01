@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RF HUB</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080f20;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#101c35;
+ padding:25px 18px;
+ border-bottom:2px solid #2864c7;
+}
+h1{color:#65a0ff;margin:0}
+header p{color:#aabbd8}
+nav{
+ display:flex;
+ gap:10px;
+ padding:15px;
+ flex-wrap:wrap;
+}
+button{
+ background:#1c3154;
+ color:white;
+ border:1px solid #345b91;
+ padding:11px 15px;
+ border-radius:9px;
+}
+main{padding:15px}
+section{
+ background:#111e36;
+ padding:17px;
+ border-radius:12px;
+ margin-bottom:15px;
+}
+h2{color:#70a8ff}
+.item{
+ background:#192b49;
+ padding:13px;
+ border-radius:9px;
+ margin:10px 0;
+}
+small{color:#9db1d0}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚽ RF HUB</h1>
+<p>Новости, обновления и промокоды Ragdoll Soccer</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Главная</button>
+<button onclick="show('news')">Новости</button>
+<button onclick="show('codes')">Промокоды</button>
+<button onclick="show('updates')">Обновления</button>
+</nav>
+
+<main>
+<section id="home">
+<h2>Добро пожаловать в RF HUB!</h2>
+<p>Независимый информационный портал Ragdoll Soccer.</p>
+<p>Следи за новостями игры в одном месте.</p>
+</section>
+
+<section id="news" hidden>
+<h2>Последние новости</h2>
+<div id="newsList"></div>
+</section>
+
+<section id="codes" hidden>
+<h2>Промокоды</h2>
+<div id="codesList"></div>
+</section>
+
+<section id="updates" hidden>
+<h2>Обновления</h2>
+<div id="updatesList"></div>
+</section>
+</main>
+
+<script>
+function show(id){
+ document.querySelectorAll('main section')
+ .forEach(s=>s.hidden=true);
+ document.getElementById(id).hidden=false;
+}
+
+// ДОБАВЛЯЙ НОВОСТИ, КОДЫ И ОБНОВЛЕНИЯ НИЖЕ
+
+const news = [
+ {title:"RF HUB открыт!",text:"Наш информационный портал запущен.",date:"01.12.2026"}
+];
+
+const codes = [
+ {code:"",reward:"Пока нет подтверждённых кодов",status:""}
+];
+
+const updates = [
+ {title:"Информация",text:"Следите за новыми обновлениями.",date:"01.12.2026"}
+];
+
+function render(){
+ newsList.innerHTML=news.map(n=>
+ `<div class="item"><h3>${n.title}</h3><p>${n.text}</p><small>${n.date}</small></div>`
+ ).join("");
+
+ codesList.innerHTML=codes.map(c=>
+ `<div class="item"><h3>${c.code || "Нет активных кодов"}</h3><p>${c.reward}</p><small>${c.status}</small></div>`
+ ).join("");
+
+ updatesList.innerHTML=updates.map(u=>
+ `<div class="item"><h3>${u.title}</h3><p>${u.text}</p><small>${u.date}</small></div>`
+ ).join("");
+}
+render();
+</script>
+</body>
+</html>
